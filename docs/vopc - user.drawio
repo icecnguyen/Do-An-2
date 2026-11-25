@@ -1,4 +1,4 @@
-<mxfile host="Electron" pages="6">
+<mxfile host="Electron" pages="5">
   <diagram name="vopc - đăng nhập đăng ký" id="HzlrlH2gewVnKRQV0cKg">
     <mxGraphModel dx="1030" dy="626" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
@@ -275,7 +275,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="vopc - bảo hành" id="hqSFLvo0Ph9znfX5xXZU">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1018" dy="614" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -334,80 +334,6 @@
           <mxGeometry relative="1" x="-0.7" as="geometry" />
         </mxCell>
         <mxCell id="lbl-key-1" connectable="0" parent="lnk-bh5" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;" value="0..1" vertex="1">
-          <mxGeometry relative="1" x="0.7" as="geometry" />
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="vopc - ql giỏ hàng" id="xWUDPpOjOyY7tHK0RjSQ">
-    <mxGraphModel dx="1030" dy="626" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="b-FrmGH" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontSize=12;fontStyle=1;" value="Frm_GioHang" vertex="1">
-          <mxGeometry height="80" width="100" x="60" y="200" as="geometry" />
-        </mxCell>
-        <mxCell id="txt-b-gh" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;" value="+ThemSpVaoGio();&#xa;+XoaSpKhoiGio();&#xa;+YeuCauThanhToan();&#xa;+HienThiGioHang();" vertex="1">
-          <mxGeometry height="70" width="145" x="45" y="300" as="geometry" />
-        </mxCell>
-        <mxCell id="c-CtrlGH" parent="1" style="shape=umlControl;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontSize=12;fontStyle=1;" value="Ctrl_GioHang" vertex="1">
-          <mxGeometry height="80" width="90" x="320" y="200" as="geometry" />
-        </mxCell>
-        <mxCell id="txt-c-gh" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;" value="+KiemTraTonKho(maBt, sl);&#xa;+XuLyThanhToan(pttt);&#xa;+TinhTongTien();" vertex="1">
-          <mxGeometry height="60" width="180" x="280" y="300" as="geometry" />
-        </mxCell>
-        <mxCell id="e-DonHangGH" parent="1" style="shape=umlEntity;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontSize=12;fontStyle=1;" value="DonHang" vertex="1">
-          <mxGeometry height="75" width="85" x="560" y="90" as="geometry" />
-        </mxCell>
-        <mxCell id="txt-e-dhgh" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;" value="-MaDh;&#xa;-TongTien;&#xa;-TrangThai;&#xa;+TongTien();&#xa;+Thanhtoan();" vertex="1">
-          <mxGeometry height="80" width="120" x="550" y="175" as="geometry" />
-        </mxCell>
-        <mxCell id="e-ChitietGH" parent="1" style="shape=umlEntity;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontSize=11;fontStyle=1;" value="ChitietDonHang" vertex="1">
-          <mxGeometry height="75" width="90" x="780" y="90" as="geometry" />
-        </mxCell>
-        <mxCell id="txt-e-ctgh" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;" value="-SoLuong;&#xa;-DonGia;&#xa;+ThemSp();&#xa;+XoaSp();" vertex="1">
-          <mxGeometry height="65" width="120" x="770" y="175" as="geometry" />
-        </mxCell>
-        <mxCell id="e-BienTheGH" parent="1" style="shape=umlEntity;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontSize=11;fontStyle=1;" value="BienTheSanPham" vertex="1">
-          <mxGeometry height="75" width="90" x="560" y="320" as="geometry" />
-        </mxCell>
-        <mxCell id="txt-e-btgh" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;" value="-MaBt;&#xa;-Size;&#xa;-Mau;&#xa;-SoLuongTon;&#xa;+KiemTraTonKho();" vertex="1">
-          <mxGeometry height="80" width="130" x="550" y="405" as="geometry" />
-        </mxCell>
-        <mxCell id="e-CongTT" parent="1" style="shape=umlEntity;whiteSpace=wrap;html=1;verticalAlign=middle;align=center;fontSize=11;fontStyle=1;" value="CongThanhToan" vertex="1">
-          <mxGeometry height="75" width="90" x="780" y="320" as="geometry" />
-        </mxCell>
-        <mxCell id="txt-e-congtt" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;" value="-TenCong;&#xa;+Xulygiaodich();&#xa;+Xacnhanketqua();" vertex="1">
-          <mxGeometry height="65" width="130" x="770" y="405" as="geometry" />
-        </mxCell>
-        <mxCell id="lnk-gh1" edge="1" parent="1" source="b-FrmGH" style="endArrow=open;html=1;rounded=0;" target="c-CtrlGH">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="lnk-gh2" edge="1" parent="1" source="c-CtrlGH" style="endArrow=open;html=1;rounded=0;" target="e-DonHangGH">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="lnk-gh3" edge="1" parent="1" source="c-CtrlGH" style="endArrow=open;html=1;rounded=0;" target="e-BienTheGH">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="lnk-gh-tt" edge="1" parent="1" source="c-CtrlGH" style="endArrow=open;html=1;rounded=0;" target="e-CongTT">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="lnk-gh4" edge="1" parent="1" source="e-DonHangGH" style="endArrow=none;html=1;rounded=0;" target="e-ChitietGH">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="lbl-dhgh-1" connectable="0" parent="lnk-gh4" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.7" as="geometry" />
-        </mxCell>
-        <mxCell id="lbl-ctgh-n" connectable="0" parent="lnk-gh4" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;" value="1..*" vertex="1">
-          <mxGeometry relative="1" x="0.7" as="geometry" />
-        </mxCell>
-        <mxCell id="lnk-gh5" edge="1" parent="1" source="e-ChitietGH" style="endArrow=none;html=1;rounded=0;" target="e-BienTheGH">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="lbl-ctbt-n" connectable="0" parent="lnk-gh5" style="edgeLabel;resizable=0;html=1;align=left;verticalAlign=bottom;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="-0.7" as="geometry" />
-        </mxCell>
-        <mxCell id="lbl-bt-1" connectable="0" parent="lnk-gh5" style="edgeLabel;resizable=0;html=1;align=right;verticalAlign=bottom;" value="1" vertex="1">
           <mxGeometry relative="1" x="0.7" as="geometry" />
         </mxCell>
       </root>

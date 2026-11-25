@@ -375,7 +375,7 @@ function handleCheckout(currentUser) {
     }
 
     const selectedMethodEl = document.querySelector('input[name="paymentMethod"]:checked');
-    const paymentMethod = selectedMethodEl ? selectedMethodEl.value : "Chuyển khoản ngân hàng (MB Bank)";
+    const paymentMethod = selectedMethodEl ? selectedMethodEl.value : "Chuyển khoản ngân hàng";
     const services = window.DataLoader ? DataLoader.getServices() : [];
     const orderItems = cart.map(item => {
         const svc = services.find(s => s.serviceId === item.serviceId) || {};
@@ -466,7 +466,7 @@ function handleCheckout(currentUser) {
         }
 
         if (vietQrImg) {
-            const qrUrl = `https://img.vietqr.io/image/MB-0987654321-compact2.png?amount=${totalAmount}&addInfo=${encodeURIComponent(orderId)}&accountName=${encodeURIComponent("NGUYEN ANH QUAN")}`;
+            const qrUrl = `https://img.vietqr.io/image/BIDV-4650764696-compact2.png?amount=${totalAmount}&addInfo=${encodeURIComponent(orderId)}&accountName=${encodeURIComponent("NGUYEN ANH QUAN")}`;
             vietQrImg.src = qrUrl;
         }
     }

@@ -99,7 +99,7 @@ const DEFAULT_DATA = {
         },
         {
             serviceId: "SRV_OPENAI_API_01",
-            serviceName: "OpenAI API Key Quota (GPT-4o)",
+            serviceName: "OpenAI API Key",
             category: "CODE",
             categoryLabel: "Lập trình",
             productType: "API_KEY",
@@ -108,10 +108,10 @@ const DEFAULT_DATA = {
             iconClass: "fa-solid fa-terminal",
             iconColor: "#4f46e5",
             iconBg: "#eef2ff",
-            description: "Cung cấp API Key OpenAI Tier cao hỗ trợ GPT-4o, GPT-4o-mini và Embeddings cho đồ án, ứng dụng.",
-            price: 220000,
-            planDuration: "10M tokens",
-            apiEndpoint: "https://api.cherismai.vn/v1",
+            description: "Cung cấp API Key OpenAI Tier cao hỗ trợ GPT-6-Astra, GPT-6.1-Sol và Embeddings cho đồ án, ứng dụng.",
+            price: 500000,
+            planDuration: "500M tokens",
+            apiEndpoint: "https://api.xingchiapi.com",
             detailedInfo: "Cấp mã API Key dạng sk-... kèm Base URL và hạn mức sử dụng tương ứng. Hỗ trợ xuất hóa đơn đối soát và bảo hành lỗi key."
         }
     ],
