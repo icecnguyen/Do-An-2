@@ -482,7 +482,11 @@ function checkUserAuth() {
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
     if (currentUser) {
+        const isAdmin = currentUser.role === "admin";
+        const isStaff = currentUser.role === "staff";
+        const adminTarget = isAdmin ? "admin/dashboard.html" : "admin/orders.html";
         authArea.innerHTML = `
+            ${(isAdmin || isStaff) ? `<a href="${adminTarget}" class="btn btn-primary" title="Trang quản trị"><i class="fa-solid fa-gauge-high"></i> Quản trị</a>` : ""}
             <a href="profile.html" class="btn btn-secondary">
                 <i class="fa-regular fa-user"></i> ${currentUser.username || "Tài khoản"}
             </a>

@@ -1,3 +1,5 @@
+const DATA_VERSION = "2026.11.25.2";
+
 const DEFAULT_DATA = {
     services: [
         {
@@ -133,10 +135,19 @@ const DEFAULT_DATA = {
         },
         {
             uid: "usr02",
-            email: "example1@gmail.com",
+            email: "example2@gmail.com",
             username: "user01",
             password: "12345678",
             role: "user",
+            created_at: "2026-09-19 09:49:06",
+            updated_at: "2026-09-19 09:49:06"
+        },
+        {
+            uid: "us03",
+            email: "example2@gmail.com",
+            username: "staff01",
+            password: "12345678",
+            role: "staff",
             created_at: "2026-09-19 09:49:06",
             updated_at: "2026-09-19 09:49:06"
         }
@@ -306,8 +317,128 @@ const DEFAULT_DATA = {
             staffNote: "Đã gửi mã xác minh và cấp lại phiên đăng nhập mới qua email cho bạn.",
             createdAt: "21/09/2026 09:20"
         }
+    ],
+    suppliers: [
+        {
+            supplierId: "NCC-01",
+            supplierName: "OpenAI Partner VN",
+            email: "partner@openai-vn.example.com",
+            phone: "0901234567",
+            contactPerson: "Trần Minh Đức",
+            note: "Cung cấp gói nâng cấp ChatGPT Plus & OpenAI API Quota"
+        },
+        {
+            supplierId: "NCC-02",
+            supplierName: "AI Dev Hub Asia",
+            email: "sales@aidevhub.example.com",
+            phone: "0912345678",
+            contactPerson: "Lê Hoàng Nam",
+            note: "Cung cấp tài khoản Claude Pro, Midjourney, DeepSeek API"
+        }
+    ],
+    keys: [
+        {
+            keyId: "KEY-1001",
+            serviceId: "SRV_CLAUDE_01",
+            serviceName: "Claude 3.5 Sonnet Pro (Tài khoản riêng)",
+            keyValue: "ai_claude01@cherismai.vn | MK: Claude#2026A",
+            status: "available",
+            assignedOrderId: "",
+            createdAt: "18/09/2026"
+        },
+        {
+            keyId: "KEY-1002",
+            serviceId: "SRV_CLAUDE_01",
+            serviceName: "Claude 3.5 Sonnet Pro (Tài khoản riêng)",
+            keyValue: "ai_claude02@cherismai.vn | MK: Claude#2026B",
+            status: "available",
+            assignedOrderId: "",
+            createdAt: "18/09/2026"
+        },
+        {
+            keyId: "KEY-1003",
+            serviceId: "SRV_MID_01",
+            serviceName: "Midjourney Standard (Tài khoản sẵn)",
+            keyValue: "mj_std01@cherismai.vn | MK: Midj#2026X",
+            status: "available",
+            assignedOrderId: "",
+            createdAt: "18/09/2026"
+        },
+        {
+            keyId: "KEY-1004",
+            serviceId: "SRV_DEEP_01",
+            serviceName: "DeepSeek API Key Quota",
+            keyValue: "Base URL: https://api.deepseek.com/v1 | API Key: sk-cherismai-2103k9x2m",
+            status: "assigned",
+            assignedOrderId: "ORD-20260921-03",
+            createdAt: "18/09/2026"
+        },
+        {
+            keyId: "KEY-1005",
+            serviceId: "SRV_DEEP_01",
+            serviceName: "DeepSeek API Key Quota",
+            keyValue: "Base URL: https://api.deepseek.com/v1 | API Key: sk-cherismai-ds99a8b7c",
+            status: "available",
+            assignedOrderId: "",
+            createdAt: "19/09/2026"
+        },
+        {
+            keyId: "KEY-1006",
+            serviceId: "SRV_OPENAI_API_01",
+            serviceName: "OpenAI API Key Quota (GPT-4o)",
+            keyValue: "Base URL: https://api.cherismai.vn/v1 | API Key: sk-cherismai-oa44m2n1p",
+            status: "available",
+            assignedOrderId: "",
+            createdAt: "19/09/2026"
+        }
+    ],
+    imports: [
+        {
+            billId: "PN-20260918-01",
+            supplierId: "NCC-02",
+            supplierName: "AI Dev Hub Asia",
+            serviceId: "SRV_CLAUDE_01",
+            serviceName: "Claude 3.5 Sonnet Pro (Tài khoản riêng)",
+            quantity: 2,
+            importPrice: 170000,
+            totalCost: 340000,
+            staffName: "admin01",
+            importDate: "18/09/2026 09:00",
+            note: "Nhập lô tài khoản Claude Pro tháng 9"
+        },
+        {
+            billId: "PN-20260919-02",
+            supplierId: "NCC-01",
+            supplierName: "OpenAI Partner VN",
+            serviceId: "SRV_OPENAI_API_01",
+            serviceName: "OpenAI API Key Quota (GPT-4o)",
+            quantity: 2,
+            importPrice: 140000,
+            totalCost: 280000,
+            staffName: "admin01",
+            importDate: "19/09/2026 11:15",
+            note: "Nhập thêm quota API GPT-4o"
+        }
     ]
 };
+
+function syncDataVersion() {
+    if (localStorage.getItem("ai_data_version") !== DATA_VERSION) {
+        localStorage.setItem("ai_services", JSON.stringify(DEFAULT_DATA.services));
+        localStorage.setItem("ai_categories", JSON.stringify(DEFAULT_DATA.categories));
+        localStorage.setItem("ai_accounts", JSON.stringify(DEFAULT_DATA.accounts));
+        localStorage.setItem("ai_orders", JSON.stringify(DEFAULT_DATA.orders));
+        localStorage.setItem("ai_payments", JSON.stringify(DEFAULT_DATA.payments));
+        localStorage.setItem("ai_reviews", JSON.stringify(DEFAULT_DATA.reviews));
+        localStorage.setItem("ai_warranties", JSON.stringify(DEFAULT_DATA.warranties));
+        localStorage.setItem("ai_suppliers", JSON.stringify(DEFAULT_DATA.suppliers));
+        localStorage.setItem("ai_keys", JSON.stringify(DEFAULT_DATA.keys));
+        localStorage.setItem("ai_imports", JSON.stringify(DEFAULT_DATA.imports));
+        localStorage.setItem("ai_data_version", DATA_VERSION);
+    }
+}
+
+syncDataVersion();
 
 function ensureStorageSeed(storageKey, defaultArray, forceReload = false) {
     if (!forceReload) {
@@ -368,6 +499,18 @@ const DataLoader = {
         return ensureStorageSeed("ai_warranties", DEFAULT_DATA.warranties, forceReload);
     },
 
+    async initSuppliers(forceReload = false) {
+        return ensureStorageSeed("ai_suppliers", DEFAULT_DATA.suppliers, forceReload);
+    },
+
+    async initKeys(forceReload = false) {
+        return ensureStorageSeed("ai_keys", DEFAULT_DATA.keys, forceReload);
+    },
+
+    async initImports(forceReload = false) {
+        return ensureStorageSeed("ai_imports", DEFAULT_DATA.imports, forceReload);
+    },
+
     getServices() {
         return readStorageArray("ai_services");
     },
@@ -409,6 +552,18 @@ const DataLoader = {
         return readStorageArray("ai_warranties");
     },
 
+    getSuppliers() {
+        return readStorageArray("ai_suppliers");
+    },
+
+    getKeys() {
+        return readStorageArray("ai_keys");
+    },
+
+    getImports() {
+        return readStorageArray("ai_imports");
+    },
+
     async resetAllData() {
         await this.initData(true);
         await this.initCategories(true);
@@ -417,6 +572,9 @@ const DataLoader = {
         await this.initPayments(true);
         await this.initReviews(true);
         await this.initWarranties(true);
+        await ensureStorageSeed("ai_suppliers", DEFAULT_DATA.suppliers, true);
+        await ensureStorageSeed("ai_keys", DEFAULT_DATA.keys, true);
+        await ensureStorageSeed("ai_imports", DEFAULT_DATA.imports, true);
         localStorage.setItem("ai_cart", JSON.stringify([]));
     }
 };

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý dịch vụ AI — CherismAI Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../public/css/home.css">
+  <link rel="stylesheet" href="../../public/css/history.css">
+  <link rel="stylesheet" href="../../public/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+  <div class="admin-wrapper">
+    <aside class="admin-sidebar">
+      <a href="dashboard.html" class="admin-brand">
+        <div class="admin-brand-icon"><i class="fa-solid fa-shapes"></i></div>
+        Cherism<span>Admin</span>
+      </a>
+
+      <nav class="admin-nav-group">
+        <div class="admin-nav-label">Tổng quan</div>
+        <a href="dashboard.html" class="admin-nav-item" data-nav="dashboard">
+          <i class="fa-solid fa-chart-line"></i> Báo cáo & Thống kê
+        </a>
+
+        <div class="admin-nav-label">Vận hành</div>
+        <a href="products.html" class="admin-nav-item" data-nav="products">
+          <i class="fa-solid fa-layer-group"></i> Quản lý dịch vụ AI
+        </a>
+        <a href="orders.html" class="admin-nav-item" data-nav="orders">
+          <i class="fa-solid fa-receipt"></i> Quản lý đơn hàng
+        </a>
+        <a href="inventory.html" class="admin-nav-item" data-nav="inventory">
+          <i class="fa-solid fa-warehouse"></i> Kho Key & Nhập hàng
+        </a>
+        <a href="warranty.html" class="admin-nav-item" data-nav="warranty">
+          <i class="fa-solid fa-headset"></i> Chăm sóc & Bảo hành
+        </a>
+
+        <div class="admin-nav-label">Hệ thống</div>
+        <a href="customers.html" class="admin-nav-item" data-nav="customers">
+          <i class="fa-solid fa-users"></i> Quản lý khách hàng
+        </a>
+        <a href="staff.html" class="admin-nav-item" data-nav="staff">
+          <i class="fa-solid fa-user-shield"></i> Quản lý nhân viên
+        </a>
+        <a href="suppliers.html" class="admin-nav-item" data-nav="suppliers">
+          <i class="fa-solid fa-truck-field"></i> Nhà cung cấp
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-mini">
+          <div class="admin-avatar" id="adminAvatar">A</div>
+          <div class="admin-user-meta">
+            <strong id="adminUsername">admin01</strong>
+            <span id="adminRole">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="admin-logout-btn" onclick="handleAdminLogout()" title="Đăng xuất">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h1>Quản lý dịch vụ AI</h1>
+        <div class="admin-topbar-actions">
+          <button type="button" id="openAddServiceBtn" class="btn btn-primary btn-xs">
+            <i class="fa-solid fa-plus"></i> Thêm dịch vụ mới
+          </button>
+          <a href="../index.html" class="btn btn-secondary btn-xs">
+            <i class="fa-solid fa-store"></i> Xem trang khách
+          </a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section class="admin-card">
+          <div class="admin-toolbar">
+            <div class="admin-filter-group">
+              <select id="adminCatFilter" class="admin-select">
+                <option value="ALL">Tất cả danh mục</option>
+                <option value="TEXT">Tạo văn bản</option>
+                <option value="IMAGE">Tạo ảnh & Video</option>
+                <option value="CODE">Lập trình & Code</option>
+              </select>
+              <select id="adminTypeFilter" class="admin-select">
+                <option value="ALL">Tất cả hình thức</option>
+                <option value="PRE_ACCOUNT">Tài khoản cấp sẵn</option>
+                <option value="UPGRADE_OWN">Nâng cấp chính chủ</option>
+                <option value="API_KEY">API Key</option>
+              </select>
+            </div>
+            <input type="text" id="adminServiceSearch" class="admin-input" placeholder="Tìm tên gói dịch vụ...">
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã gói</th>
+                  <th>Tên dịch vụ</th>
+                  <th>Danh mục</th>
+                  <th>Hình thức</th>
+                  <th>Thời hạn / Hạn mức</th>
+                  <th>Giá bán</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminServicesBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="serviceFormModal">
+    <div class="modal-box" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 id="serviceModalTitle">Thêm dịch vụ AI mới</h3>
+        <button class="modal-close" id="closeServiceModal">&times;</button>
+      </div>
+      <form id="serviceForm" class="modal-body" novalidate>
+        <input type="hidden" id="editServiceId">
+        <div class="admin-form-grid">
+          <div class="admin-form-group">
+            <label for="svcName">Tên dịch vụ AI *</label>
+            <input type="text" id="svcName" class="admin-input" placeholder="VD: ChatGPT Plus..." required>
+          </div>
+          <div class="admin-form-group">
+            <label for="svcCategory">Danh mục *</label>
+            <select id="svcCategory" class="admin-select">
+              <option value="TEXT">Tạo văn bản</option>
+              <option value="IMAGE">Tạo ảnh & Video</option>
+              <option value="CODE">Lập trình</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-form-grid">
+          <div class="admin-form-group">
+            <label for="svcType">Hình thức cung cấp *</label>
+            <select id="svcType" class="admin-select">
+              <option value="PRE_ACCOUNT">Tài khoản cấp sẵn</option>
+              <option value="UPGRADE_OWN">Nâng cấp chính chủ</option>
+              <option value="API_KEY">API Key</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label for="svcPrice">Giá bán (VNĐ) *</label>
+            <input type="number" id="svcPrice" class="admin-input" min="1000" step="1000" placeholder="199000" required>
+          </div>
+        </div>
+
+        <div class="admin-form-grid">
+          <div class="admin-form-group">
+            <label for="svcDuration">Thời hạn / Hạn mức *</label>
+            <input type="text" id="svcDuration" class="admin-input" placeholder="30 ngày hoặc 20M tokens" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="svcEndpoint">Base URL (nếu là API Key)</label>
+            <input type="text" id="svcEndpoint" class="admin-input" placeholder="https://api.cherismai.vn/v1">
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="svcThumb">Link ảnh Thumbnail</label>
+          <input type="text" id="svcThumb" class="admin-input" placeholder="https://images.unsplash.com/...">
+        </div>
+
+        <div class="admin-form-group">
+          <label for="svcDesc">Mô tả ngắn *</label>
+          <textarea id="svcDesc" class="admin-textarea" rows="2" placeholder="Mô tả tính năng chính..." required></textarea>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="svcDetail">Thông tin bàn giao & bảo hành</label>
+          <textarea id="svcDetail" class="admin-textarea" rows="2" placeholder="Quy định kích hoạt và bảo hành..."></textarea>
+        </div>
+
+        <div class="modal-footer" style="padding: 12px 0 0 0; border-top: none;">
+          <button type="button" class="btn btn-secondary" id="cancelServiceModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu dịch vụ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script src="../../public/js/load_data.js"></script>
+  <script src="../../public/js/admin_common.js"></script>
+  <script src="../../public/js/admin_products.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chăm sóc & Bảo hành — CherismAI Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../public/css/home.css">
+  <link rel="stylesheet" href="../../public/css/history.css">
+  <link rel="stylesheet" href="../../public/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+  <div class="admin-wrapper">
+    <aside class="admin-sidebar">
+      <a href="dashboard.html" class="admin-brand">
+        <div class="admin-brand-icon"><i class="fa-solid fa-shapes"></i></div>
+        Cherism<span>Admin</span>
+      </a>
+
+      <nav class="admin-nav-group">
+        <div class="admin-nav-label">Tổng quan</div>
+        <a href="dashboard.html" class="admin-nav-item" data-nav="dashboard">
+          <i class="fa-solid fa-chart-line"></i> Báo cáo & Thống kê
+        </a>
+
+        <div class="admin-nav-label">Vận hành</div>
+        <a href="products.html" class="admin-nav-item" data-nav="products">
+          <i class="fa-solid fa-layer-group"></i> Quản lý dịch vụ AI
+        </a>
+        <a href="orders.html" class="admin-nav-item" data-nav="orders">
+          <i class="fa-solid fa-receipt"></i> Quản lý đơn hàng
+        </a>
+        <a href="inventory.html" class="admin-nav-item" data-nav="inventory">
+          <i class="fa-solid fa-warehouse"></i> Kho Key & Nhập hàng
+        </a>
+        <a href="warranty.html" class="admin-nav-item" data-nav="warranty">
+          <i class="fa-solid fa-headset"></i> Chăm sóc & Bảo hành
+        </a>
+
+        <div class="admin-nav-label">Hệ thống</div>
+        <a href="customers.html" class="admin-nav-item" data-nav="customers">
+          <i class="fa-solid fa-users"></i> Quản lý khách hàng
+        </a>
+        <a href="staff.html" class="admin-nav-item" data-nav="staff">
+          <i class="fa-solid fa-user-shield"></i> Quản lý nhân viên
+        </a>
+        <a href="suppliers.html" class="admin-nav-item" data-nav="suppliers">
+          <i class="fa-solid fa-truck-field"></i> Nhà cung cấp
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-mini">
+          <div class="admin-avatar" id="adminAvatar">A</div>
+          <div class="admin-user-meta">
+            <strong id="adminUsername">admin01</strong>
+            <span id="adminRole">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="admin-logout-btn" onclick="handleAdminLogout()" title="Đăng xuất">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h1>Chăm sóc khách hàng & Xử lý bảo hành</h1>
+        <div class="admin-topbar-actions">
+          <a href="../index.html" class="btn btn-secondary btn-xs">
+            <i class="fa-solid fa-store"></i> Xem trang khách
+          </a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section class="admin-card">
+          <div class="admin-toolbar">
+            <div class="status-filters" id="awStatusFilters">
+              <button type="button" class="filter-pill active" data-status="ALL">Tất cả</button>
+              <button type="button" class="filter-pill" data-status="pending">Đang tiếp nhận</button>
+              <button type="button" class="filter-pill" data-status="resolved">Đã xử lý</button>
+              <button type="button" class="filter-pill" data-status="cancelled">Từ chối</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã phiếu</th>
+                  <th>Mã đơn</th>
+                  <th>Khách hàng</th>
+                  <th>Loại sự cố</th>
+                  <th>Ngày gửi</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="adminWarrantyBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="awModal">
+    <div class="modal-box" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3>Xử lý phiếu bảo hành</h3>
+        <button class="modal-close" id="closeAwModal">&times;</button>
+      </div>
+      <form id="awForm" class="modal-body" novalidate>
+        <input type="hidden" id="awTicketId">
+        <div class="modal-info-row"><span class="label">Mã phiếu:</span><span class="val code-cell" id="awInfoId">-</span></div>
+        <div class="modal-info-row"><span class="label">Mã đơn hàng:</span><span class="val code-cell" id="awInfoOrder">-</span></div>
+        <div class="modal-info-row"><span class="label">Loại sự cố:</span><span class="val" id="awInfoType">-</span></div>
+
+        <div class="modal-desc-title">Mô tả từ khách hàng:</div>
+        <p class="modal-desc-content" id="awInfoDesc">-</p>
+
+        <div id="awImgWrap" style="display:none; margin-top: 10px;">
+          <div class="modal-desc-title">Ảnh minh chứng:</div>
+          <img id="awInfoImg" src="" alt="Ảnh minh chứng" style="max-width: 100%; border-radius: 8px; border: 1px solid #e2e8f0;">
+        </div>
+
+        <div class="admin-form-group" style="margin-top: 14px;">
+          <label for="awStaffNote">Phản hồi / Thông tin Key đổi mới cho khách *</label>
+          <textarea id="awStaffNote" class="admin-textarea" rows="3" placeholder="Nhập hướng dẫn hoặc thông tin tài khoản/Key cấp lại..." required></textarea>
+        </div>
+
+        <div class="modal-footer" style="padding: 12px 0 0 0; border-top: none;">
+          <button type="button" class="btn-danger-outline btn-xs" id="awRejectBtn" style="padding: 9px 14px;">Từ chối bảo hành</button>
+          <button type="submit" class="btn btn-primary">Đổi Key & Đánh dấu đã xử lý</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script src="../../public/js/load_data.js"></script>
+  <script src="../../public/js/admin_common.js"></script>
+  <script src="../../public/js/admin_warranty.js"></script>
+</body>
+
+</html>

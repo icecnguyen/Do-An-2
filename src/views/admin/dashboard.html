@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan & Thống kê — CherismAI Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../public/css/home.css">
+  <link rel="stylesheet" href="../../public/css/history.css">
+  <link rel="stylesheet" href="../../public/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+  <div class="admin-wrapper">
+    <aside class="admin-sidebar">
+      <a href="dashboard.html" class="admin-brand">
+        <div class="admin-brand-icon"><i class="fa-solid fa-shapes"></i></div>
+        Cherism<span>Admin</span>
+      </a>
+
+      <nav class="admin-nav-group">
+        <div class="admin-nav-label">Tổng quan</div>
+        <a href="dashboard.html" class="admin-nav-item" data-nav="dashboard">
+          <i class="fa-solid fa-chart-line"></i> Báo cáo & Thống kê
+        </a>
+
+        <div class="admin-nav-label">Vận hành</div>
+        <a href="products.html" class="admin-nav-item" data-nav="products">
+          <i class="fa-solid fa-layer-group"></i> Quản lý dịch vụ AI
+        </a>
+        <a href="orders.html" class="admin-nav-item" data-nav="orders">
+          <i class="fa-solid fa-receipt"></i> Quản lý đơn hàng
+        </a>
+        <a href="inventory.html" class="admin-nav-item" data-nav="inventory">
+          <i class="fa-solid fa-warehouse"></i> Kho Key & Nhập hàng
+        </a>
+        <a href="warranty.html" class="admin-nav-item" data-nav="warranty">
+          <i class="fa-solid fa-headset"></i> Chăm sóc & Bảo hành
+        </a>
+
+        <div class="admin-nav-label">Hệ thống</div>
+        <a href="customers.html" class="admin-nav-item" data-nav="customers">
+          <i class="fa-solid fa-users"></i> Quản lý khách hàng
+        </a>
+        <a href="staff.html" class="admin-nav-item" data-nav="staff">
+          <i class="fa-solid fa-user-shield"></i> Quản lý nhân viên
+        </a>
+        <a href="suppliers.html" class="admin-nav-item" data-nav="suppliers">
+          <i class="fa-solid fa-truck-field"></i> Nhà cung cấp
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-mini">
+          <div class="admin-avatar" id="adminAvatar">A</div>
+          <div class="admin-user-meta">
+            <strong id="adminUsername">admin01</strong>
+            <span id="adminRole">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="admin-logout-btn" onclick="handleAdminLogout()" title="Đăng xuất">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h1>Báo cáo & Thống kê hệ thống</h1>
+        <div class="admin-topbar-actions">
+          <select id="reportPeriodFilter" class="admin-select">
+            <option value="ALL">Tất cả thời gian</option>
+            <option value="TODAY">Hôm nay</option>
+            <option value="MONTH">Tháng hiện tại</option>
+          </select>
+          <button type="button" id="resetDemoDataBtn" class="btn btn-secondary btn-xs">
+            <i class="fa-solid fa-rotate"></i> Khôi phục dữ liệu mẫu
+          </button>
+          <a href="../index.html" class="btn btn-primary btn-xs">
+            <i class="fa-solid fa-store"></i> Xem trang khách
+          </a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background: #eff6ff; color: #2563eb;"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div>
+              <div class="kpi-value" id="kpiRevenue">0 đ</div>
+              <div class="kpi-label">Tổng doanh thu (đã duyệt)</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background: #fef2f2; color: #dc2626;"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+            <div>
+              <div class="kpi-value" id="kpiCost">0 đ</div>
+              <div class="kpi-label">Chi phí vốn nhập hàng</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background: #ecfdf5; color: #16a34a;"><i class="fa-solid fa-chart-pie"></i></div>
+            <div>
+              <div class="kpi-value" id="kpiProfit">0 đ</div>
+              <div class="kpi-label">Lợi nhuận tạm tính</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background: #fffbeb; color: #d97706;"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div>
+              <div class="kpi-value" id="kpiPending">0</div>
+              <div class="kpi-label">Đơn & Bảo hành chờ xử lý</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <section class="admin-card">
+            <div class="admin-card-header">
+              <h2>Đơn hàng gần đây</h2>
+              <a href="orders.html" class="btn btn-secondary btn-xs">Xem tất cả</a>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrdersBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-card">
+            <div class="admin-card-header">
+              <h2>Dịch vụ AI bán chạy</h2>
+            </div>
+            <div class="top-rank-list" id="topServicesList"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script src="../../public/js/load_data.js"></script>
+  <script src="../../public/js/admin_common.js"></script>
+  <script src="../../public/js/admin_dashboard.js"></script>
+</body>
+
+</html>

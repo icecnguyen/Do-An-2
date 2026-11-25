@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kho Key & Nhập hàng — CherismAI Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../public/css/home.css">
+  <link rel="stylesheet" href="../../public/css/history.css">
+  <link rel="stylesheet" href="../../public/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+  <div class="admin-wrapper">
+    <aside class="admin-sidebar">
+      <a href="dashboard.html" class="admin-brand">
+        <div class="admin-brand-icon"><i class="fa-solid fa-shapes"></i></div>
+        Cherism<span>Admin</span>
+      </a>
+
+      <nav class="admin-nav-group">
+        <div class="admin-nav-label">Tổng quan</div>
+        <a href="dashboard.html" class="admin-nav-item" data-nav="dashboard">
+          <i class="fa-solid fa-chart-line"></i> Báo cáo & Thống kê
+        </a>
+
+        <div class="admin-nav-label">Vận hành</div>
+        <a href="products.html" class="admin-nav-item" data-nav="products">
+          <i class="fa-solid fa-layer-group"></i> Quản lý dịch vụ AI
+        </a>
+        <a href="orders.html" class="admin-nav-item" data-nav="orders">
+          <i class="fa-solid fa-receipt"></i> Quản lý đơn hàng
+        </a>
+        <a href="inventory.html" class="admin-nav-item" data-nav="inventory">
+          <i class="fa-solid fa-warehouse"></i> Kho Key & Nhập hàng
+        </a>
+        <a href="warranty.html" class="admin-nav-item" data-nav="warranty">
+          <i class="fa-solid fa-headset"></i> Chăm sóc & Bảo hành
+        </a>
+
+        <div class="admin-nav-label">Hệ thống</div>
+        <a href="customers.html" class="admin-nav-item" data-nav="customers">
+          <i class="fa-solid fa-users"></i> Quản lý khách hàng
+        </a>
+        <a href="staff.html" class="admin-nav-item" data-nav="staff">
+          <i class="fa-solid fa-user-shield"></i> Quản lý nhân viên
+        </a>
+        <a href="suppliers.html" class="admin-nav-item" data-nav="suppliers">
+          <i class="fa-solid fa-truck-field"></i> Nhà cung cấp
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div class="admin-user-mini">
+          <div class="admin-avatar" id="adminAvatar">A</div>
+          <div class="admin-user-meta">
+            <strong id="adminUsername">admin01</strong>
+            <span id="adminRole">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="admin-logout-btn" onclick="handleAdminLogout()" title="Đăng xuất">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h1>Kho Key & Nhập hàng</h1>
+        <div class="admin-topbar-actions">
+          <button type="button" id="openImportModalBtn" class="btn btn-primary btn-xs">
+            <i class="fa-solid fa-file-import"></i> Tạo phiếu nhập hàng
+          </button>
+          <a href="../index.html" class="btn btn-secondary btn-xs">
+            <i class="fa-solid fa-store"></i> Xem trang khách
+          </a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section class="admin-card">
+          <div class="admin-card-header">
+            <h2>Thống kê tồn kho theo gói dịch vụ AI</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dịch vụ AI</th>
+                  <th>Tổng đã nhập</th>
+                  <th>Còn trống</th>
+                  <th>Đã cấp</th>
+                  <th>Key lỗi</th>
+                  <th>Cảnh báo</th>
+                </tr>
+              </thead>
+              <tbody id="stockSummaryBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-header">
+            <h2>Danh sách mã Key / Tài khoản trong kho</h2>
+            <select id="keyStatusFilter" class="admin-select">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="available">Còn trống</option>
+              <option value="assigned">Đã cấp</option>
+              <option value="faulty">Key lỗi</option>
+            </select>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã Key</th>
+                  <th>Dịch vụ</th>
+                  <th>Thông tin tài khoản / API Key</th>
+                  <th>Đơn hàng gán</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="keysTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-header">
+            <h2>Lịch sử phiếu nhập hàng</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã phiếu</th>
+                  <th>Ngày nhập</th>
+                  <th>Nhà cung cấp</th>
+                  <th>Dịch vụ</th>
+                  <th>SL</th>
+                  <th>Tổng chi phí</th>
+                </tr>
+              </thead>
+              <tbody id="importsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="importModal">
+    <div class="modal-box" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3>Tạo phiếu nhập hàng & Nạp Key</h3>
+        <button class="modal-close" id="closeImportModal">&times;</button>
+      </div>
+      <form id="importForm" class="modal-body" novalidate>
+        <div class="admin-form-grid">
+          <div class="admin-form-group">
+            <label for="impSupplier">Nhà cung cấp *</label>
+            <select id="impSupplier" class="admin-select" required></select>
+          </div>
+          <div class="admin-form-group">
+            <label for="impService">Gói dịch vụ AI *</label>
+            <select id="impService" class="admin-select" required></select>
+          </div>
+        </div>
+
+        <div class="admin-form-grid">
+          <div class="admin-form-group">
+            <label for="impUnitPrice">Đơn giá vốn (VNĐ / 1 key) *</label>
+            <input type="number" id="impUnitPrice" class="admin-input" min="1000" step="1000" placeholder="140000" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="impTotalPreview">Tổng chi phí dự kiến</label>
+            <input type="text" id="impTotalPreview" class="admin-input" value="0 đ" readonly>
+          </div>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="impKeysText">Danh sách Key / Tài khoản (mỗi dòng 1 mục) *</label>
+          <textarea id="impKeysText" class="admin-textarea" rows="4" placeholder="VD:&#10;Base URL: https://api.deepseek.com/v1 | API Key: sk-cherismai-new01&#10;Base URL: https://api.deepseek.com/v1 | API Key: sk-cherismai-new02" required></textarea>
+        </div>
+
+        <div class="admin-form-group">
+          <label for="impNote">Ghi chú phiếu nhập</label>
+          <input type="text" id="impNote" class="admin-input" placeholder="Ghi chú đợt nhập hàng...">
+        </div>
+
+        <div class="modal-footer" style="padding: 12px 0 0 0; border-top: none;">
+          <button type="button" class="btn btn-secondary" id="cancelImportModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Xác nhận nhập kho</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script src="../../public/js/load_data.js"></script>
+  <script src="../../public/js/admin_common.js"></script>
+  <script src="../../public/js/admin_inventory.js"></script>
+</body>
+
+</html>

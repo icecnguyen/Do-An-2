@@ -84,6 +84,13 @@ function initLoginForm(redirectUrl) {
             );
 
             if (matchedUser) {
+                if (matchedUser.status === "blocked") {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<i class="fa-solid fa-arrow-right-to-bracket"></i> Đăng nhập`;
+                    showAlert(`<i class="fa-solid fa-ban"></i> Tài khoản này đang bị khóa. Vui lòng liên hệ quản trị viên.`, "error");
+                    return;
+                }
+
                 const sessionUser = {
                     uid: matchedUser.uid,
                     username: matchedUser.username,
@@ -95,8 +102,20 @@ function initLoginForm(redirectUrl) {
 
                 showAlert(`<i class="fa-solid fa-circle-check"></i> Đăng nhập thành công! Đang chuyển hướng...`, "success");
 
+                const urlParams = new URLSearchParams(window.location.search);
+                const hasExplicitRedirect = urlParams.has("redirect");
+                let targetUrl = redirectUrl;
+
+                if (!hasExplicitRedirect) {
+                    if (sessionUser.role === "admin") {
+                        targetUrl = "../admin/dashboard.html";
+                    } else if (sessionUser.role === "staff") {
+                        targetUrl = "../admin/orders.html";
+                    }
+                }
+
                 setTimeout(() => {
-                    window.location.href = redirectUrl;
+                    window.location.href = targetUrl;
                 }, 800);
             }
             else {
