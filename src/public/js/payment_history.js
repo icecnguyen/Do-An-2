@@ -269,31 +269,62 @@ function simulatePayTxn(transactionId) {
         return;
     }
 
-    payments[payIndex].status = "success";
-    payments[payIndex].statusLabel = "Thành công";
-    localStorage.setItem("ai_payments", JSON.stringify(payments));
-
     const orderId = payments[payIndex].orderId;
     const orders = JSON.parse(localStorage.getItem("ai_orders")) || [];
     const orderIndex = orders.findIndex(o => o.orderId === orderId);
 
     if (orderIndex !== -1) {
         const receiverEmail = orders[orderIndex].receiverEmail || "email@example.com";
+        const keys = JSON.parse(localStorage.getItem("ai_keys")) || [];
+
+        for (const item of (orders[orderIndex].items || [])) {
+            if (item.productType === "PRE_ACCOUNT") {
+                const availCount = keys.filter(k => k.serviceId === item.serviceId && k.status === "available").length;
+                if (availCount < Number(item.quantity || 1)) {
+                    showToast(`<i class="fa-solid fa-triangle-exclamation" style="color:#facc15"></i> "${item.serviceName}" hiện đã hết hàng trong kho, không thể thanh toán.`);
+                    return;
+                }
+            }
+        }
+
+        let keysUpdated = false;
+
         orders[orderIndex].status = "completed";
         orders[orderIndex].statusLabel = "Đã cấp tài khoản";
         orders[orderIndex].deliveredAccount = (orders[orderIndex].items || []).map(item => {
+            if (item.productType === "UPGRADE_OWN") {
+                return `• ${item.serviceName}: Đã gửi lời mời nâng cấp chính chủ tới ${receiverEmail} (${item.planDuration})`;
+            }
+
+            const availIdx = keys.findIndex(k => k.serviceId === item.serviceId && k.status === "available");
+
+            if (availIdx !== -1) {
+                keys[availIdx].status = "assigned";
+                keys[availIdx].assignedOrderId = orderId;
+                keysUpdated = true;
+                return `• ${item.serviceName}: ${keys[availIdx].keyValue} (${item.planDuration})`;
+            }
+
             const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+
             if (item.productType === "API_KEY") {
                 const endpoint = item.apiEndpoint || "https://api.cherismai.vn/v1";
                 return `• ${item.serviceName}: Base URL: ${endpoint} | API Key: sk-cherismai-${rand.toLowerCase()}9x2a (Hạn mức: ${item.planDuration})`;
             }
-            if (item.productType === "UPGRADE_OWN") {
-                return `• ${item.serviceName}: Đã gửi lời mời nâng cấp chính chủ tới ${receiverEmail} (${item.planDuration})`;
-            }
+
             return `• ${item.serviceName}: Tài khoản: ai_${rand.toLowerCase()}@cherismai.vn | MK: Cherism@${rand} (${item.planDuration})`;
         }).join("\n") || `Email: ${receiverEmail} (Đã kích hoạt gói dịch vụ)`;
+
+        if (keysUpdated) {
+            localStorage.setItem("ai_keys", JSON.stringify(keys));
+        }
+
         localStorage.setItem("ai_orders", JSON.stringify(orders));
     }
+
+    payments[payIndex].status = "success";
+    payments[payIndex].statusLabel = "Thành công";
+    localStorage.setItem("ai_payments", JSON.stringify(payments));
 
     const currentUser = DataLoader.getCurrentUser();
     updatePaymentStats(currentUser);

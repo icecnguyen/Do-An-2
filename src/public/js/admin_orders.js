@@ -107,8 +107,12 @@ function approveOrderWithKey(orderId) {
                 keys[availIdx].status = "assigned";
                 keys[availIdx].assignedOrderId = orderId;
                 deliveryLines.push(`• ${item.serviceName}: ${keys[availIdx].keyValue}`);
+            } else if (item.productType === "API_KEY") {
+                const rand = Math.random().toString(36).substring(2, 8).toLowerCase();
+                const endpoint = item.apiEndpoint || "https://api.cherismai.vn/v1";
+                deliveryLines.push(`• ${item.serviceName}: Base URL: ${endpoint} | API Key: sk-cherismai-${rand}9x2a (${item.planDuration})`);
             } else {
-                showAdminToast(`<i class="fa-solid fa-triangle-exclamation" style="color:#facc15"></i> Kho không còn mã Key khả dụng cho "${item.serviceName}".`);
+                showAdminToast(`<i class="fa-solid fa-triangle-exclamation" style="color:#facc15"></i> Kho không còn tài khoản khả dụng cho "${item.serviceName}".`);
                 return;
             }
         }

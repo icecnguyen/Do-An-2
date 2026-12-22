@@ -18,6 +18,17 @@ async function initAdminShell(activeKey) {
         ? DataLoader.getCurrentUser()
         : JSON.parse(localStorage.getItem("currentUser"));
 
+    if (currentUser && window.DataLoader) {
+        const freshAcc = DataLoader.getAccounts().find(a => a.uid === currentUser.uid);
+        if (!freshAcc || freshAcc.status === "blocked") {
+            localStorage.removeItem("currentUser");
+            window.location.href = "../auth/login.html";
+            return null;
+        }
+        currentUser.role = freshAcc.role || currentUser.role;
+        localStorage.setItem("currentUser", JSON.stringify(currentUser));
+    }
+
     if (!currentUser || (currentUser.role !== "admin" && currentUser.role !== "staff")) {
         const currentFile = window.location.pathname.split("/").pop() || "dashboard.html";
         window.location.href = `../auth/login.html?redirect=${encodeURIComponent(`../admin/${currentFile}`)}`;

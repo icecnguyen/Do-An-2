@@ -123,7 +123,7 @@ function setupServiceModal() {
             return;
         }
 
-        const catLabels = { TEXT: "Tạo văn bản", IMAGE: "Tạo ảnh & Video", CODE: "Lập trình" };
+        const catLabels = { TEXT: "Tạo văn bản", IMAGE: "Tạo ảnh & Video", CODE: "Lập trình & Code" };
         const typeLabels = { PRE_ACCOUNT: "Tài khoản cấp sẵn", UPGRADE_OWN: "Nâng cấp chính chủ", API_KEY: "API Key" };
         const services = DataLoader.getServices();
 

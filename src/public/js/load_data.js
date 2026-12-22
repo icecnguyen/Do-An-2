@@ -1,4 +1,4 @@
-const DATA_VERSION = "2026.11.25.2";
+const DATA_VERSION = "2026.11.25.3";
 
 const DEFAULT_DATA = {
     services: [
@@ -135,7 +135,7 @@ const DEFAULT_DATA = {
         },
         {
             uid: "usr02",
-            email: "example2@gmail.com",
+            email: "example1@gmail.com",
             username: "user01",
             password: "12345678",
             role: "user",
@@ -143,8 +143,8 @@ const DEFAULT_DATA = {
             updated_at: "2026-09-19 09:49:06"
         },
         {
-            uid: "us03",
-            email: "example2@gmail.com",
+            uid: "usr03",
+            email: "staff01@cherismai.vn",
             username: "staff01",
             password: "12345678",
             role: "staff",
@@ -385,8 +385,8 @@ const DEFAULT_DATA = {
         {
             keyId: "KEY-1006",
             serviceId: "SRV_OPENAI_API_01",
-            serviceName: "OpenAI API Key Quota (GPT-4o)",
-            keyValue: "Base URL: https://api.cherismai.vn/v1 | API Key: sk-cherismai-oa44m2n1p",
+            serviceName: "OpenAI API Key",
+            keyValue: "Base URL: https://api.xingchiapi.com | API Key: sk-cherismai-oa44m2n1p",
             status: "available",
             assignedOrderId: "",
             createdAt: "19/09/2026"
@@ -411,13 +411,13 @@ const DEFAULT_DATA = {
             supplierId: "NCC-01",
             supplierName: "OpenAI Partner VN",
             serviceId: "SRV_OPENAI_API_01",
-            serviceName: "OpenAI API Key Quota (GPT-4o)",
+            serviceName: "OpenAI API Key",
             quantity: 2,
             importPrice: 140000,
             totalCost: 280000,
             staffName: "admin01",
             importDate: "19/09/2026 11:15",
-            note: "Nhập thêm quota API GPT-4o"
+            note: "Nhập thêm quota API OpenAI"
         }
     ]
 };

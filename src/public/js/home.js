@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (window.DataLoader) {
         services = await DataLoader.initData();
         await DataLoader.initReviews();
+        await DataLoader.initKeys();
     } else {
         services = JSON.parse(localStorage.getItem("ai_services")) || [];
     }
@@ -36,6 +37,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 });
 
+function getPreAccountStock(service) {
+    if (!service || service.productType !== "PRE_ACCOUNT") {
+        return Infinity;
+    }
+
+    const keys = JSON.parse(localStorage.getItem("ai_keys")) || [];
+    return keys.filter(k => k.serviceId === service.serviceId && k.status === "available").length;
+}
+
 function renderServices(items) {
     const container = document.getElementById("serviceList");
 
@@ -56,6 +66,12 @@ function renderServices(items) {
     }
 
     items.forEach((service, index) => {
+        const stock = getPreAccountStock(service);
+        const isOutOfStock = service.productType === "PRE_ACCOUNT" && stock <= 0;
+        const stockBadge = service.productType === "PRE_ACCOUNT"
+            ? `<span style="font-size:11.5px;font-weight:600;color:${isOutOfStock ? "#dc2626" : "#059669"};margin-left:6px;">${isOutOfStock ? "• Hết hàng" : `• Còn ${stock}`}</span>`
+            : "";
+
         const card = document.createElement("div");
         card.className = "service-card";
         card.style.animationDelay = `${index * 0.05}s`;
@@ -73,7 +89,7 @@ function renderServices(items) {
                         </div>
                         <span class="card-tag">${service.categoryLabel || "Dịch vụ AI"}</span>
                     </div>
-                    <span class="card-duration">${service.planDuration || "Gói cước"}</span>
+                    <span class="card-duration">${service.planDuration || "Gói cước"}${stockBadge}</span>
                 </div>
                 <h3 class="card-title">${service.serviceName}</h3>
                 ${service.productTypeLabel ? `<span class="card-type-badge type-${service.productType || "PRE_ACCOUNT"}">${service.productTypeLabel}</span>` : ""}
@@ -82,8 +98,8 @@ function renderServices(items) {
                     <span class="price">${Number(service.price).toLocaleString("vi-VN")} đ</span>
                     <div class="card-btns">
                         <button class="btn btn-secondary" onclick="openDetailModal('${service.serviceId}')">Chi tiết</button>
-                        <button class="btn btn-primary" onclick="addToCart('${service.serviceId}')">
-                            <i class="fa-solid fa-cart-plus"></i> Thêm
+                        <button class="btn btn-primary" onclick="addToCart('${service.serviceId}')" ${isOutOfStock ? "disabled style=\"opacity:0.55;cursor:not-allowed;\"" : ""}>
+                            <i class="fa-solid fa-cart-plus"></i> ${isOutOfStock ? "Hết hàng" : "Thêm"}
                         </button>
                     </div>
                 </div>
@@ -185,6 +201,23 @@ function addToCart(serviceId, customDuration = null, customPrice = null) {
         return;
     }
 
+    if (service.productType === "PRE_ACCOUNT") {
+        const stock = getPreAccountStock(service);
+        const currentQtyInCart = cart
+            .filter(item => item.serviceId === serviceId)
+            .reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+
+        if (stock <= 0) {
+            showToast(`<i class="fa-solid fa-triangle-exclamation" style="color:#facc15"></i> "${service.serviceName}" hiện đã hết hàng trong kho.`);
+            return;
+        }
+
+        if (currentQtyInCart + 1 > stock) {
+            showToast(`<i class="fa-solid fa-triangle-exclamation" style="color:#facc15"></i> Kho chỉ còn ${stock} tài khoản cho gói này.`);
+            return;
+        }
+    }
+
     const chosenDuration = customDuration || service.planDuration;
     const chosenPrice = customPrice !== null ? Number(customPrice) : Number(service.price);
     const existIndex = cart.findIndex(item =>
@@ -236,6 +269,23 @@ function openDetailModal(serviceId) {
 
     if (!service) {
         return;
+    }
+
+    if (service.productType === "PRE_ACCOUNT") {
+        const stock = getPreAccountStock(service);
+        const currentQtyInCart = cart
+            .filter(item => item.serviceId === serviceId)
+            .reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+
+        if (stock <= 0) {
+            showToast(`<i class="fa-solid fa-triangle-exclamation" style="color:#facc15"></i> "${service.serviceName}" hiện đã hết hàng trong kho.`);
+            return;
+        }
+
+        if (currentQtyInCart + 1 > stock) {
+            showToast(`<i class="fa-solid fa-triangle-exclamation" style="color:#facc15"></i> Kho chỉ còn ${stock} tài khoản cho gói này.`);
+            return;
+        }
     }
 
     activeDetailServiceId = serviceId;

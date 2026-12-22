@@ -94,8 +94,16 @@ function populateUserData(currentUser) {
 }
 
 function updateAccountStats() {
-    const orders = JSON.parse(localStorage.getItem("ai_orders")) || [];
-    const payments = JSON.parse(localStorage.getItem("ai_payments")) || [];
+    const currentUser = window.DataLoader ? DataLoader.getCurrentUser() : JSON.parse(localStorage.getItem("currentUser"));
+    const allOrders = JSON.parse(localStorage.getItem("ai_orders")) || [];
+    const allPayments = JSON.parse(localStorage.getItem("ai_payments")) || [];
+    const orders = currentUser && currentUser.role !== "admin"
+        ? allOrders.filter(o => o.uid === currentUser.uid || o.uid === "guest")
+        : allOrders;
+    const payments = currentUser && currentUser.role !== "admin"
+        ? allPayments.filter(p => p.uid === currentUser.uid || p.uid === "guest")
+        : allPayments;
+
     const statOrder = document.getElementById("statOrderCount");
     const statPayment = document.getElementById("statPaymentCount");
 

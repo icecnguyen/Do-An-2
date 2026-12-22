@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         await DataLoader.initData();
         await DataLoader.initOrders();
         await DataLoader.initPayments();
+        await DataLoader.initKeys();
     }
 
     const currentUser = window.DataLoader ? DataLoader.getCurrentUser() : JSON.parse(localStorage.getItem("currentUser"));
@@ -230,11 +231,28 @@ function calculateDiscount(subtotal) {
     return Math.min(subtotal, appliedVoucher.value);
 }
 
+function getAvailableAccountStock(serviceId) {
+    const keys = JSON.parse(localStorage.getItem("ai_keys")) || [];
+    return keys.filter(k => k.serviceId === serviceId && k.status === "available").length;
+}
+
 function updateQuantity(index, delta) {
     const cart = getCart();
 
     if (!cart[index]) {
         return;
+    }
+
+    if (delta > 0 && cart[index].productType === "PRE_ACCOUNT") {
+        const stock = getAvailableAccountStock(cart[index].serviceId);
+        const totalForSvc = cart
+            .filter(i => i.serviceId === cart[index].serviceId)
+            .reduce((sum, i) => sum + Number(i.quantity || 0), 0);
+
+        if (totalForSvc + delta > stock) {
+            showToast(`<i class="fa-solid fa-triangle-exclamation" style="color:#facc15"></i> Kho chỉ còn ${stock} tài khoản cho gói "${cart[index].serviceName}".`);
+            return;
+        }
     }
 
     cart[index].quantity += delta;
@@ -392,6 +410,20 @@ function handleCheckout(currentUser) {
     });
 
     const subtotal = orderItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+    for (const item of orderItems) {
+        if (item.productType === "PRE_ACCOUNT") {
+            const stock = getAvailableAccountStock(item.serviceId);
+            const totalReq = orderItems
+                .filter(i => i.serviceId === item.serviceId)
+                .reduce((sum, i) => sum + i.quantity, 0);
+
+            if (stock < totalReq) {
+                showToast(`<i class="fa-solid fa-triangle-exclamation" style="color:#facc15"></i> "${item.serviceName}" chỉ còn ${stock} tài khoản trong kho.`);
+                return;
+            }
+        }
+    }
     const discountAmount = calculateDiscount(subtotal);
     const totalAmount = Math.max(0, subtotal - discountAmount);
     const now = new Date();
@@ -509,18 +541,38 @@ function buildDeliveredText(order, receiverEmail) {
         return `Email: ${receiverEmail} (Đã kích hoạt gói dịch vụ)`;
     }
 
-    return items.map(item => {
+    const keys = JSON.parse(localStorage.getItem("ai_keys")) || [];
+    let keysUpdated = false;
+
+    const lines = items.map(item => {
+        if (item.productType === "UPGRADE_OWN") {
+            return `• ${item.serviceName}: Đã gửi lời mời nâng cấp chính chủ tới ${receiverEmail} (${item.planDuration})`;
+        }
+
+        const availIdx = keys.findIndex(k => k.serviceId === item.serviceId && k.status === "available");
+
+        if (availIdx !== -1) {
+            keys[availIdx].status = "assigned";
+            keys[availIdx].assignedOrderId = order.orderId;
+            keysUpdated = true;
+            return `• ${item.serviceName}: ${keys[availIdx].keyValue} (${item.planDuration})`;
+        }
+
         const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+
         if (item.productType === "API_KEY") {
             const endpoint = item.apiEndpoint || "https://api.cherismai.vn/v1";
             return `• ${item.serviceName}: Base URL: ${endpoint} | API Key: sk-cherismai-${rand.toLowerCase()}9x2a (Hạn mức: ${item.planDuration})`;
         }
 
-        if (item.productType === "UPGRADE_OWN") {
-            return `• ${item.serviceName}: Đã gửi lời mời nâng cấp chính chủ tới ${receiverEmail} (${item.planDuration})`;
-        }
         return `• ${item.serviceName}: Tài khoản: ai_${rand.toLowerCase()}@cherismai.vn | MK: Cherism@${rand} (${item.planDuration})`;
-    }).join("\n");
+    });
+
+    if (keysUpdated) {
+        localStorage.setItem("ai_keys", JSON.stringify(keys));
+    }
+
+    return lines.join("\n");
 }
 
 function simulatePaymentConfirmation(orderId, transactionId, receiverEmail) {
@@ -528,6 +580,18 @@ function simulatePaymentConfirmation(orderId, transactionId, receiverEmail) {
     const orderIdx = orders.findIndex(o => o.orderId === orderId);
 
     if (orderIdx !== -1) {
+        const keys = JSON.parse(localStorage.getItem("ai_keys")) || [];
+
+        for (const item of (orders[orderIdx].items || [])) {
+            if (item.productType === "PRE_ACCOUNT") {
+                const availCount = keys.filter(k => k.serviceId === item.serviceId && k.status === "available").length;
+                if (availCount < Number(item.quantity || 1)) {
+                    showToast(`<i class="fa-solid fa-triangle-exclamation" style="color:#facc15"></i> "${item.serviceName}" hiện đã hết hàng trong kho, không thể thanh toán.`);
+                    return;
+                }
+            }
+        }
+
         orders[orderIdx].status = "completed";
         orders[orderIdx].statusLabel = "Đã cấp tài khoản";
         orders[orderIdx].deliveredAccount = buildDeliveredText(orders[orderIdx], receiverEmail);
